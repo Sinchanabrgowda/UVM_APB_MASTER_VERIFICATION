@@ -1,0 +1,14 @@
+var g_data = {
+a1538:{
+scopes:[{s:'1145',b:'1',val:'apb_pkg'},{val:'apb_master_agent'},{link:'z.htm?f=0&s=1538',val:'build_phase'}]
+,assertions:[{dummy:0},{cr:'c',c:'g',z:'immed__17',fc:'Gr',pc:'Gr',h0:'0',h1:'2'}
+],
+},
+a2197:{
+scopes:[{s:'1804',b:'1',val:'work.apb_pkg'},{val:'apb_master_agent'},{link:'z.htm?f=0&s=2197',val:'build_phase'}]
+,assertions:[{dummy:0},{cr:'c',c:'g',z:'immed__17',fc:'Gr',pc:'Gr',h0:'0',h1:'2'}
+],
+},
+dummyEnd:0
+};
+processAssertionsData(g_data,1);
