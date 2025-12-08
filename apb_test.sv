@@ -15,7 +15,7 @@ class apb_master_test extends uvm_test;
   virtual task run_phase(uvm_phase phase);
     super.run_phase(phase);
     phase.raise_objection(this);
-    seq = apb_master_sequence::type_id::create("seq",this);
+    seq = apb_master_sequence::type_id::create("seq");
     seq.start(env.active_agent.sequencer);
     phase.drop_objection(this);
     `uvm_info(get_full_name,"End of test case: apb_master_test",UVM_LOW);
@@ -42,7 +42,7 @@ class apb_test_write extends uvm_test;
     super.run_phase(phase);
     phase.raise_objection(this);
 
-    seq_write = apb_master_sequence_write::type_id::create("seq_write", this);
+    seq_write = apb_master_sequence_write::type_id::create("seq_write");
     seq_write.start(env.active_agent.sequencer);
 
     phase.drop_objection(this);
@@ -70,7 +70,7 @@ class apb_test_read extends uvm_test;
     super.run_phase(phase);
     phase.raise_objection(this);
 
-    seq_read = apb_master_sequence_read::type_id::create("seq_read", this);
+    seq_read = apb_master_sequence_read::type_id::create("seq_read");
     seq_read.start(env.active_agent.sequencer);
 
     phase.drop_objection(this);
@@ -98,7 +98,7 @@ class apb_test_write_read extends uvm_test;
     super.run_phase(phase);
     phase.raise_objection(this);
 
-    seq_wr_rd = apb_master_sequence_write_read::type_id::create("seq_wr_rd", this);
+    seq_wr_rd = apb_master_sequence_write_read::type_id::create("seq_wr_rd");
     seq_wr_rd.start(env.active_agent.sequencer);
 
     phase.drop_objection(this);
@@ -125,7 +125,7 @@ class apb_test_toggle_transfer extends uvm_test;
     super.run_phase(phase);
     phase.raise_objection(this);
 
-    seq_tgl = apb_master_sequence_toggle_transfer::type_id::create("seq_tgl", this);
+    seq_tgl = apb_master_sequence_toggle_transfer::type_id::create("seq_tgl");
     seq_tgl.start(env.active_agent.sequencer);
 
     phase.drop_objection(this);
@@ -152,7 +152,7 @@ class apb_test_error_pslverr extends uvm_test;
     super.run_phase(phase);
     phase.raise_objection(this);
 
-    seq_err = apb_master_sequence_error_pslverr::type_id::create("seq_err", this);
+    seq_err = apb_master_sequence_error_pslverr::type_id::create("seq_err");
     seq_err.start(env.active_agent.sequencer);
 
     phase.drop_objection(this);
@@ -179,7 +179,7 @@ class apb_test_error_in_write extends uvm_test;
     super.run_phase(phase);
     phase.raise_objection(this);
 
-    seq_err_write = apb_master_sequence_error_in_write::type_id::create("seq_err_write", this);
+    seq_err_write = apb_master_sequence_error_in_write::type_id::create("seq_err_write");
     seq_err_write.start(env.active_agent.sequencer);
 
     phase.drop_objection(this);
@@ -207,7 +207,7 @@ class apb_test_no_pready extends uvm_test;
     super.run_phase(phase);
     phase.raise_objection(this);
 
-    seq_pready = apb_master_sequence_pready::type_id::create("seq_pready", this);
+    seq_pready = apb_master_sequence_pready::type_id::create("seq_pready");
     seq_pready.start(env.active_agent.sequencer);
 
     phase.drop_objection(this);
@@ -235,7 +235,7 @@ class apb_test_regression extends uvm_test;
     super.run_phase(phase);
     phase.raise_objection(this);
 
-    seq = apb_master_regression_seq::type_id::create("seq", this);
+    seq = apb_master_regression_seq::type_id::create("seq");
     seq.start(env.active_agent.sequencer);
 
     phase.drop_objection(this);

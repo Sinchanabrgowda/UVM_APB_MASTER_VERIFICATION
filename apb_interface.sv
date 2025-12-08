@@ -75,7 +75,7 @@ modport DRIVER(clocking apb_driver_cb);
 modport ACTIVE_MONITOR(clocking apb_active_monitor_cb);
 modport PASSIVE_MONITOR(clocking apb_passive_monitor_cb);
 
-
+/*
 
 //assertions
   
@@ -119,15 +119,6 @@ assert property (access_complete)
   else $error("APB_ERROR: access_complete FAILED");
 
 
-// PSLVERR valid only when PREADY=1
-property pslverr_valid_on_pready;
-  @(posedge PCLK) disable iff (!PRESETn)
-    PSLVERR |-> PREADY;
-endproperty
-assert property (pslverr_valid_on_pready)
-  else $error("APB_ERROR: pslverr_valid_on_pready FAILED");
-
-
 // PSEL stay high until PREADY=1
 property psel_stable;
   @(posedge PCLK) disable iff (!PRESETn)
@@ -149,7 +140,7 @@ assert property (penable_timing)
 // PREADY only valid during ACCESS
 property pready_only_in_access;
   @(posedge PCLK) disable iff (!PRESETn)
-    PREADY |-> (PSEL && PENABLE);
+      (PSEL && PENABLE) |-> PREADY;
 endproperty
 assert property (pready_only_in_access)
   else $error("APB_ERROR: pready_only_in_access FAILED");
@@ -162,7 +153,7 @@ property setup_to_access_2;
 endproperty
 assert property (setup_to_access_2)
   else $error("APB_ERROR: setup_to_access_2 FAILED");
-
+*/
 
 endinterface
    

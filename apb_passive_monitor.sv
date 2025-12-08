@@ -21,8 +21,6 @@ class apb_master_passive_monitor extends uvm_monitor;
     super.run_phase(phase);
     repeat(3)@(vif.apb_active_monitor_cb);
     forever begin
-   // @( vif.apb_passive_monitor_cb);
-//        if (vif.PSEL == 1 && vif.PENABLE == 1) begin
       #0;
       pass_item = apb_master_seq_item::type_id::create("pass_item", this);
       pass_item.PSEL = vif.apb_passive_monitor_cb.PSEL;
@@ -32,7 +30,6 @@ class apb_master_passive_monitor extends uvm_monitor;
       pass_item.PSTRB = vif.apb_passive_monitor_cb.PSTRB;
       
       pass_item.PENABLE = vif.apb_passive_monitor_cb.PENABLE;
-     // pass_item.PREADY = vif.apb_passive_monitor_cb.PREADY;
       pass_item.rdata_out = vif.apb_passive_monitor_cb.rdata_out;
       pass_item.transfer_done = vif.apb_passive_monitor_cb.transfer_done;
       pass_item.error = vif.apb_passive_monitor_cb.error;
@@ -52,7 +49,6 @@ class apb_master_passive_monitor extends uvm_monitor;
       
       passive_item_port.write(pass_item);
       @(vif.apb_passive_monitor_cb);
-   // end
     end
   endtask
   

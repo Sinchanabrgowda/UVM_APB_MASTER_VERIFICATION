@@ -24,7 +24,6 @@ class apb_master_active_monitor extends uvm_monitor;
     repeat(3)@( vif.apb_active_monitor_cb); 
     forever begin
       #0;
-     // if (vif.PRESETn && vif.PSEL == 1 && vif.PENABLE == 0) begin
         
       act_item = apb_master_seq_item::type_id::create("act_item", this);
       act_item.transfer = vif.apb_active_monitor_cb.transfer;
@@ -37,16 +36,11 @@ class apb_master_active_monitor extends uvm_monitor;
       act_item.PSLVERR = vif.apb_active_monitor_cb.PSLVERR;
       act_item.PREADY = vif.apb_active_monitor_cb.PREADY;
       
-//       if (vif.apb_active_monitor_cb.PREADY == 1'b1) begin
-//         `uvm_info("ACT_MON", $sformatf("*** PREADY DETECTED=%0b @%0t ***", 
-//                  vif.apb_active_monitor_cb.PREADY, $time), UVM_MEDIUM);
-//       end
       
         $display("ACTIVE MONITOR RECEIVES @%0t",$time);
       act_item.print();
        active_item_port.write(act_item);
         @(vif.apb_active_monitor_cb);
-   //   end
     end
   endtask
   

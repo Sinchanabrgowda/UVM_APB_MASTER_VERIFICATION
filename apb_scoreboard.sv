@@ -15,19 +15,18 @@ class apb_master_scoreboard extends uvm_scoreboard;
   int MISMATCH = 0;
 
   typedef enum {IDLE, SETUP, ACCESS} apb_fsm_t;
-  apb_fsm_t state = IDLE;     // Current state for comparison
-  apb_fsm_t next_state;       // Next state (computed but not used for compare)
+  apb_fsm_t state = IDLE;     //start comparision from idle
 
-  bit        expected_PSEL;
-  bit        expected_PENABLE;
-  bit        expected_PWRITE;
+  bit  expected_PSEL;
+  bit expected_PENABLE;
+  bit expected_PWRITE;
   bit [`ADDR_WIDTH-1:0] expected_PADDR;
   bit [`DATA_WIDTH-1:0] expected_PWDATA;
   bit [`DATA_WIDTH/8-1:0] expected_PSTRB;
   bit [`DATA_WIDTH-1:0] expected_rdata_out;
-  bit        expected_transfer_done;
-  bit        expected_error;
-  bit        expected_PREADY;
+  bit expected_transfer_done;
+  bit expected_error;
+  bit expected_PREADY;
 
   function new(string name="apb_master_scoreboard", uvm_component parent = null);
     super.new(name, parent);
@@ -39,16 +38,6 @@ class apb_master_scoreboard extends uvm_scoreboard;
       `uvm_info(get_type_name(), "VIF not found (ok if unused).", UVM_LOW);
     item_collected_export_active  = new("item_collected_export_active", this);
     item_collected_export_passive = new("item_collected_export_passive", this);
-    expected_PSEL =0;
-    expected_PENABLE = 0;
-    expected_PWRITE = 0;
-    expected_PADDR = 0;
-    expected_PWDATA = 0;
-    expected_PSTRB = 0;
-    expected_rdata_out = 0;
-    expected_transfer_done = 0;
-    expected_error = 0;
-    expected_PREADY = 0;
   endfunction
 
   virtual function void write_active_monitor(apb_master_seq_item pkt);
@@ -66,22 +55,20 @@ class apb_master_scoreboard extends uvm_scoreboard;
       in_pkt  = active_monitor_queue.pop_front();
       dut_pkt = passive_monitor_queue.pop_front();
 
-      // 1. COMPUTE EXPECTED using CURRENT STATE
+
       compute_expected(in_pkt);
       
-      // 2. COMPARE using CURRENT STATE values
       compare_all_fields(dut_pkt);
       
-      // 3. THEN update state for NEXT cycle
       update_state(in_pkt);
     end
   endtask
 
-  // COMPUTE EXPECTED values for CURRENT state
+  //  Eexpected values for current state
   task compute_expected(input apb_master_seq_item in_pkt);
     case (state)
       IDLE: begin
-        expected_PSEL = 1'b0;      // Your IDLE: transfer=1
+        expected_PSEL = 1'b0;     
         expected_PENABLE = 1'b0;
         expected_PWRITE = in_pkt.write_read;
         expected_PADDR = in_pkt.addr_in;
@@ -126,19 +113,18 @@ class apb_master_scoreboard extends uvm_scoreboard;
     endcase
   endtask
 
-  // COMPARE using CURRENT STATE expected values
+  // COMPARE using current state expected values
   task compare_all_fields(apb_master_seq_item dut_pkt);
     string state_str;
     case(state)
       IDLE:   state_str = "IDLE";
       SETUP:  state_str = "SETUP";
       ACCESS: state_str = "ACCESS";
-      default: state_str = "UNKNOWN";
     endcase
 
     `uvm_info("APB_SCB", $sformatf("=== %s @ %0t ===", state_str, $time), UVM_LOW);
 
-    // All your existing comparisons with state_str...
+   
     if (expected_PSEL === dut_pkt.PSEL) begin
       MATCH++; `uvm_info("APB_SCB", $sformatf("%s: PSEL MATCH exp=%0b act=%0b", 
                 state_str, expected_PSEL, dut_pkt.PSEL), UVM_LOW);

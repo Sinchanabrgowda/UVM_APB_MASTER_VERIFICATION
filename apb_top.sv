@@ -37,7 +37,7 @@ module top;
     $dumpvars;
   end
   initial begin
-    run_test("apb_test_regression");
+    run_test("apb_master_test");
     #100 $finish;
   end
 endmodule

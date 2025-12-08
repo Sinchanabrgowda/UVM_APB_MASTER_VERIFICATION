@@ -27,7 +27,7 @@ class apb_master_driver extends uvm_driver #(apb_master_seq_item);
 
  
 task drive();
-  // Drive all zeros during reset
+  
   if (!vif.PRESETn) begin
     vif.apb_driver_cb.transfer <= 0;
     vif.apb_driver_cb.write_read <= 0;
@@ -39,10 +39,10 @@ task drive();
     return; 
   end
 
-  // Wait for reset release
+  
   wait(vif.PRESETn === 1);
 
-  // === IDLE PHASE: transfer=1, drive ALL signals ===
+  //  IDLE PHASE
 //  @(posedge vif.apb_driver_cb);
   $display("drving started at %0t", $time);
   vif.apb_driver_cb.transfer <= req.transfer;
@@ -56,20 +56,21 @@ task drive();
   vif.apb_driver_cb.PSLVERR <= req.PSLVERR;
   $display("driving in idle phase ",$time);
     req.print();
-  // === SETUP PHASE: Just wait 1 cycle ===
+
+  // SETUP PHASE
   @( vif.apb_driver_cb);
-   vif.apb_driver_cb.transfer <= req.transfer;
-  vif.apb_driver_cb.write_read <= req.write_read;
-  vif.apb_driver_cb.addr_in <= req.addr_in;
-  vif.apb_driver_cb.wdata_in <= req.wdata_in;
-  vif.apb_driver_cb.strb_in <= req.strb_in;
+//   vif.apb_driver_cb.transfer <= req.transfer;
+//  vif.apb_driver_cb.write_read <= req.write_read;
+//  vif.apb_driver_cb.addr_in <= req.addr_in;
+//  vif.apb_driver_cb.wdata_in <= req.wdata_in;
+//  vif.apb_driver_cb.strb_in <= req.strb_in;
 //   vif.apb_driver_cb.PRDATA <= req.PRDATA;
 //   vif.apb_driver_cb.PSLVERR <= req.PSLVERR;
   $display("driver in setup at %0t", $time); 
   req.print();
    @( vif.apb_driver_cb);
 
-  // === ACCESS PHASE: do-while handles ALL wait states ===
+  //  ACCESS PHASE
   do begin
     
     req.addr_in.rand_mode(0);
@@ -77,7 +78,8 @@ task drive();
     req.strb_in.rand_mode(0);
     req.write_read.rand_mode(0);
     req.transfer.rand_mode(0);
-    // Re-randomize only PREADY and PSLVERR
+
+    // randomize only PREADY and PSLVERR
     req.randomize() with {
       PREADY inside {0,1};
       PSLVERR inside {0,1};
